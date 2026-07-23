@@ -1,14 +1,19 @@
 {
+  "id": "/",
   "name": "色卡小工房",
   "short_name": "色卡小工房",
   "description": "Color Card Workshop - 设计与生成专属色卡与图片的 PWA 应用",
-  "start_url": "./index.html",
-  "scope": "./",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#ffffff",
   "theme_color": "#ffffff",
   "lang": "zh-CN",
+  "handle_links": "preferred",
+  "launch_handler": {
+    "client_mode": "navigate-agent"
+  },
   "icons": [
     {
       "src": "icon192x192.jpg",
