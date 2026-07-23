@@ -5,12 +5,15 @@
   "description": "Color Card Workshop - 设计与生成专属色卡与图片的 PWA 应用",
   "start_url": "/",
   "scope": "/",
+  "display_override": ["standalone"],
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#ffffff",
   "theme_color": "#ffffff",
   "lang": "zh-CN",
   "handle_links": "preferred",
+  "categories": ["utilities", "lifestyle"],
+  "prefer_related_applications": false,
   "launch_handler": {
     "client_mode": "navigate-agent"
   },
