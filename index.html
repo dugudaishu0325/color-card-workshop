@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Color Card Workshop</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    @font-face {
+      font-family: 'JyunsaiKaai';
+      src: url('fonts/JyunsaiKaai-Bold.ttf') format('truetype');
+      font-style: normal;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="app-header">
+      <h1 class="app-title">Color Card Workshop</h1>
+      <button class="btn-settings" id="btnSettings" aria-label="Settings">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Tab Navigation -->
+      <nav class="tab-nav">
+        <button class="tab-btn active" data-tab="library">Library</button>
+        <button class="tab-btn" data-tab="create-card">Create Card</button>
+        <button class="tab-btn" data-tab="create-image">Create Image</button>
+      </nav>
+
+      <!-- Tab: Library -->
+      <section class="tab-panel active" id="tabLibrary">
+        <!-- Reference Images Area (top 1/3) -->
+        <div class="ref-images-area">
+          <!-- Toolbar: gear + folder tabs -->
+          <div class="ref-toolbar">
+            <button class="btn-ref-settings" id="btnRefSettings" aria-label="Folder Settings">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+              </svg>
+            </button>
+            <div class="ref-folder-tabs" id="refFolderTabs"></div>
+          </div>
+          <!-- Reference images scroll area -->
+          <div class="ref-images-scroll" id="refImagesScroll"></div>
+          <p class="hint-text">tap to select · long press for details</p>
+        </div>
+        <!-- Color Cards Area (bottom 2/3) -->
+        <div class="color-cards-area" id="colorCardsArea">
+          <div class="color-cards-list" id="colorCardsList">
+            <!-- Color cards will be rendered here -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab: Create Card -->
+      <section class="tab-panel" id="tabCreateCard">
+        <div class="create-card-content">
+          <!-- Preview area -->
+          <div class="preview-ref-area">
+            <div class="ref-images-scroll mini" id="previewRefScroll">
+              <!-- Mini reference images for preview -->
+            </div>
+          </div>
+          <!-- Color palette editor -->
+          <div class="palette-editor">
+            <h3 class="section-title">palette editor</h3>
+            <div class="palette-strip" id="paletteStrip">
+              <!-- Editable color circles -->
+            </div>
+            <div class="palette-controls">
+              <button class="btn-small" id="btnAddColor">+ add</button>
+              <button class="btn-small" id="btnRemoveColor">- remove</button>
+            </div>
+            <div class="color-picker-area">
+              <label class="picker-label">pick a color</label>
+              <button class="color-picker-trigger" id="colorPickerTrigger" type="button">
+                <span class="picker-swatch" id="colorPickerSwatch" style="background:#7ba5c4"></span>
+              </button>
+              <input type="text" id="hexInput" class="hex-input" placeholder="#7ba5c4" maxlength="7">
+            </div>
+            <input type="text" id="cardNameInput" class="card-name-input" placeholder="name your palette...">
+          </div>
+          <!-- Image upload -->
+          <div class="image-upload-section">
+            <h3 class="section-title">or extract from image</h3>
+            <div class="upload-zone" id="uploadZone">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21 15 16 10 5 21"/>
+              </svg>
+              <p>tap to upload image</p>
+              <input type="file" id="imageUpload" accept="image/*" hidden>
+            </div>
+            <canvas id="extractCanvas" hidden></canvas>
+            <button class="btn-primary" id="btnExtractColors" style="display:none;">extract palette</button>
+          </div>
+          <button class="btn-primary" id="btnSavePalette">save to library</button>
+        </div>
+      </section>
+
+      <!-- Tab: Create Image -->
+      <section class="tab-panel" id="tabCreateImage">
+        <div class="create-image-content">
+          <!-- Canvas -->
+          <div class="canvas-wrapper">
+            <canvas id="drawCanvas" width="300" height="300"></canvas>
+          </div>
+          <!-- Image Import Area -->
+          <div class="image-import-area" id="imageImportArea">
+            <!-- Upload Zone -->
+            <div class="upload-zone-new" id="uploadZoneNew" title="Import image">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21 15 16 10 5 21"/>
+              </svg>
+              <span class="upload-zone-label">import image</span>
+            </div>
+            <input type="file" id="imageUploadInput" accept="image/*" hidden>
+            <!-- Import From Library Button -->
+            <button class="upload-zone-new upload-zone-library" id="btnImportFromLibrary" title="Import from library" type="button">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+              </svg>
+              <span class="upload-zone-label">from library</span>
+            </button>
+            <!-- Image Info Bar (shown when image loaded) -->
+            <div class="image-info-bar hidden" id="imageInfoBar">
+              <span class="image-file-name" id="imageFileName"></span>
+              <button class="btn-remove-image" id="btnRemoveImage" title="Remove image" type="button">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <line x1="18" y1="6" x2="6" y2="18"/>
+                  <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <!-- Drawing Tools -->
+          <div class="draw-tools">
+            <div class="tool-group">
+              <button class="tool-btn active" data-tool="pencil" title="Pencil">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/>
+                </svg>
+              </button>
+              <button class="tool-btn" data-tool="fill" title="Fill">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M2 22l1-1h3l9-9"/>
+                  <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+                </svg>
+              </button>
+              <button class="tool-btn" data-tool="eraser" title="Eraser">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M20 20H7L3 16l9-9 8 8-4 4"/>
+                  <path d="M6.5 17.5l4-4"/>
+                </svg>
+              </button>
+              <button class="tool-btn" data-tool="rect" title="Rectangle">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <rect x="3" y="3" width="18" height="18" rx="1"/>
+                </svg>
+              </button>
+              <button class="tool-btn" data-tool="circle" title="Circle">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <circle cx="12" cy="12" r="9"/>
+                </svg>
+              </button>
+              <button class="tool-btn" data-tool="triangle" title="Triangle">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <polygon points="12,3 22,21 2,21"/>
+                </svg>
+              </button>
+            </div>
+            <div class="tool-group">
+              <button class="tool-btn" id="btnUndoCanvas" title="Undo" type="button">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M9 14L4 9l5-5"/>
+                  <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>
+                </svg>
+              </button>
+              <button class="tool-btn" id="btnRedoCanvas" title="Redo" type="button">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M15 14l5-5-5-5"/>
+                  <path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/>
+                </svg>
+              </button>
+            </div>
+            <div class="tool-group">
+              <select id="brushSize" class="brush-select">
+                <option value="1">1px</option>
+                <option value="2">2px</option>
+                <option value="4" selected>4px</option>
+                <option value="8">8px</option>
+                <option value="12">12px</option>
+              </select>
+            </div>
+          </div>
+          <!-- Color palette for drawing -->
+          <div class="draw-palette" id="drawPalette">
+            <!-- Left: library picker button -->
+            <button class="palette-library-btn" id="paletteLibraryBtn" title="Choose from library" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/>
+              </svg>
+            </button>
+            <!-- Middle: color dots (rendered by JS) -->
+            <div class="palette-dots-wrapper" id="paletteDotsWrapper"></div>
+            <!-- Right: color picker trigger -->
+            <button class="color-picker-trigger" id="drawColorPickerTrigger" type="button">
+              <span class="picker-swatch" id="drawColorSwatch" style="background:#264653"></span>
+            </button>
+            <!-- Dropdown panel -->
+            <div class="palette-dropdown" id="paletteDropdown"></div>
+          </div>
+          <div class="draw-actions">
+            <div class="mode-row">
+              <div class="mode-toggle" role="tablist" aria-label="drawing mode">
+                <button class="mode-btn active" data-mode="normal" type="button">normal</button>
+                <button class="mode-btn" data-mode="pixel" type="button">pixel</button>
+              </div>
+              <button class="btn-small" id="btnClearCanvas">clear</button>
+            </div>
+            <button class="btn-primary" id="btnSaveImage">save to library</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Settings Modal -->
+    <div class="modal-overlay" id="settingsModal">
+      <div class="modal-content settings-floating">
+        <div class="modal-header">
+          <h2 class="modal-title">Settings</h2>
+          <button class="btn-close" id="btnCloseSettings">&times;</button>
+        </div>
+        <div class="modal-body">
+          <!-- Recycle Bin -->
+          <div class="settings-accordion">
+            <div class="accordion-header" data-target="recycleBin">
+              <span class="accordion-icon">&#9660;</span>
+              <span>Recycle Bin</span>
+              <span class="badge" id="recycleBadge">0</span>
+            </div>
+            <div class="accordion-body hidden" id="recycleBin">
+              <div class="recycle-tabs">
+                <button class="recycle-tab active" data-type="palette">Palettes</button>
+                <button class="recycle-tab" data-type="image">Images</button>
+              </div>
+              <div class="recycle-list" id="recyclePaletteList"></div>
+              <div class="recycle-list hidden" id="recycleImageList"></div>
+            </div>
+          </div>
+          <!-- System Examples -->
+          <div class="settings-accordion">
+            <div class="accordion-header" data-target="systemExamples">
+              <span class="accordion-icon">&#9660;</span>
+              <span>System Examples</span>
+            </div>
+            <div class="accordion-body hidden" id="systemExamples">
+              <div class="example-tabs">
+                <button class="example-tab active" data-type="palettes">Palettes</button>
+                <button class="example-tab" data-type="folders">Image Folders</button>
+              </div>
+              <div id="examplePalettesList"></div>
+              <div id="exampleFoldersList" class="hidden"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card Edit Modal -->
+    <div class="modal-overlay" id="cardEditModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title">Edit Palette</h2>
+          <button class="btn-close" id="btnCloseEdit">&times;</button>
+        </div>
+        <div class="modal-body">
+          <input type="text" id="editCardName" class="card-name-input" placeholder="palette name...">
+          <div class="edit-colors-strip" id="editColorsStrip">
+            <!-- Editable colors -->
+          </div>
+          <div class="palette-controls">
+            <button class="btn-small" id="btnEditAddColor">+ add</button>
+            <button class="btn-small" id="btnEditRemoveColor">- remove</button>
+          </div>
+          <div class="color-picker-area">
+            <button class="color-picker-trigger" id="editColorPickerTrigger" type="button">
+              <span class="picker-swatch" id="editColorSwatch" style="background:#7ba5c4"></span>
+            </button>
+          </div>
+          <div class="edit-actions">
+            <button class="btn-primary" id="btnSaveEdit">save changes</button>
+            <button class="btn-secondary" id="btnCopyCard">copy</button>
+            <button class="btn-danger" id="btnDeleteCard">delete</button>
+            <button class="btn-small" id="btnExportCard">export</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  <!-- Ref Images Folder Settings Dropdown -->
+  <div class="ref-settings-dropdown hidden" id="refSettingsDropdown">
+    <button class="dropdown-item" id="ddNewFolder">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+      new folder
+    </button>
+    <button class="dropdown-item" id="ddDeleteFolder">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+      delete folder
+    </button>
+    <button class="dropdown-item" id="ddCopyFolder">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      copy folder
+    </button>
+    </div>
+
+  <!-- Ref Detail Modal -->
+  <div class="modal-overlay ref-card-overlay" id="refDetailModal">
+    <div class="ref-card">
+      <!-- Header: gear only (close via overlay tap) -->
+      <div class="ref-card-header">
+        <button class="btn-ref-detail-settings" id="btnRefDetailSettings" aria-label="Image Settings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Preview -->
+      <div class="ref-card-preview" id="refDetailPreview"></div>
+
+      <!-- Meta fields -->
+      <div class="ref-card-meta">
+        <div class="meta-field">
+          <label>title</label>
+          <input type="text" id="refMetaTitle" placeholder="work title">
+        </div>
+        <div class="meta-field-row">
+          <div class="meta-field">
+            <label>author</label>
+            <input type="text" id="refMetaAuthor" placeholder="author name">
+          </div>
+          <div class="meta-field">
+            <label>date</label>
+            <input type="text" id="refMetaDate" placeholder="e.g. 2024">
+          </div>
+        </div>
+        <div class="meta-field">
+          <label>description</label>
+          <textarea id="refMetaDesc" rows="2" placeholder="brief description..."></textarea>
+        </div>
+      </div>
+
+      <!-- Bottom actions: save + delete -->
+      <div class="ref-card-actions">
+        <button class="btn-primary" id="btnSaveRefDetail">save</button>
+        <button class="btn-danger-outline" id="btnDeleteRefCard">delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ref Detail Settings Menu -->
+  <div class="ref-detail-settings-menu hidden" id="refDetailSettingsMenu">
+    <button class="dropdown-item" id="ddExportRef">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      export
+    </button>
+    <button class="dropdown-item" id="ddCopyRef">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      duplicate
+    </button>
+    <button class="dropdown-item" id="ddMoveRef">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+      move to folder
+    </button>
+    <button class="dropdown-item" id="ddResetRef">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+      reset to original
+    </button>
+  </div>
+
+  <!-- Save Image Modal -->
+  <div class="modal-overlay" id="saveImageModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title">save to library</h2>
+        <button class="btn-close" id="btnCloseSaveImage">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-form-group">
+          <label class="modal-label">title</label>
+          <input type="text" id="saveImageTitle" class="modal-input" placeholder="image title...">
+        </div>
+        <div class="modal-form-row">
+          <div class="modal-form-group">
+            <label class="modal-label">author</label>
+            <input type="text" id="saveImageAuthor" class="modal-input" placeholder="author name...">
+          </div>
+          <div class="modal-form-group">
+            <label class="modal-label">date</label>
+            <input type="date" id="saveImageDate" class="modal-input">
+          </div>
+        </div>
+        <div class="modal-form-group">
+          <label class="modal-label">description</label>
+          <textarea id="saveImageDesc" class="modal-textarea" placeholder="brief description..." rows="3"></textarea>
+        </div>
+        <div class="modal-form-group">
+          <label class="modal-label">folder</label>
+          <select id="saveImageFolder" class="modal-select"></select>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-small" id="btnCancelSaveImage">cancel</button>
+          <button class="btn-primary" id="btnConfirmSaveImage">save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Folder Picker Modal -->
+  <div class="modal-overlay" id="folderPickerModal">
+    <div class="modal-content folder-picker-content">
+      <div class="modal-header">
+        <h2 class="modal-title">move to folder</h2>
+        <button class="btn-close" id="btnCloseFolderPicker">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="folder-picker-list" id="folderPickerList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Library Import Modal (used by Create Image) -->
+  <div class="modal-overlay" id="libraryImportModal">
+    <div class="modal-content library-import-content">
+      <div class="modal-header">
+        <h2 class="modal-title">import from library</h2>
+        <button class="btn-close" id="btnCloseLibraryImport">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="library-import-folder-tabs" id="libraryImportFolderTabs"></div>
+        <div class="library-import-grid" id="libraryImportGrid"></div>
+        <div class="library-import-empty hidden" id="libraryImportEmpty">no images in this folder</div>
+        <div class="modal-actions">
+          <button class="btn-small" id="btnCancelLibraryImport">cancel</button>
+          <button class="btn-primary" id="btnConfirmLibraryImport" disabled>import</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Palette Export Picker Modal -->
+  <div class="modal-overlay" id="paletteExportPickerModal">
+    <div class="modal-content library-import-content">
+      <div class="modal-header">
+        <h2 class="modal-title">pick preview image</h2>
+        <button class="btn-close" id="btnClosePaletteExportPicker">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="library-import-folder-tabs" id="paletteExportFolderTabs"></div>
+        <div class="library-import-grid" id="paletteExportGrid"></div>
+        <div class="library-import-empty hidden" id="paletteExportEmpty">no images in this folder</div>
+        <div class="modal-actions">
+          <button class="btn-small" id="btnCancelPaletteExport">cancel</button>
+          <button class="btn-primary" id="btnConfirmPaletteExport" disabled>export</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <!-- Global Color Picker Modal -->
+  <div class="color-picker-modal" id="colorPickerModal">
+    <div class="cpm-backdrop"></div>
+    <div class="cpm-panel">
+      <div class="cpm-header">
+        <span class="cpm-title">color picker</span>
+        <button class="cpm-close" id="colorPickerModalClose">&times;</button>
+      </div>
+      <div class="cpm-body">
+        <div class="cpm-gradient-area" id="cpmGradientArea">
+          <canvas id="colorPickerCanvas" width="220" height="140"></canvas>
+          <div class="cpm-cursor" id="pickerCursor"></div>
+        </div>
+        <div class="cpm-preview-row">
+          <div class="cpm-preview" id="cpmPreview"></div>
+          <span class="cpm-hex" id="cpmHex">#7BA5C4</span>
+        </div>
+        <div class="cpm-tabs" role="tablist">
+          <button class="cpm-tab active" data-cmode="rgb">RGB</button>
+          <button class="cpm-tab" data-cmode="hsl">HSL</button>
+          <button class="cpm-tab" data-cmode="hex">HEX</button>
+          <button class="cpm-tab" data-cmode="cmyk">CMYK</button>
+        </div>
+        <div class="cpm-modes">
+          <div class="cpm-mode active" id="mode-rgb">
+            <div class="cpm-slider-row">
+              <label>R</label><input type="range" id="cpmR" min="0" max="255" value="123"><span id="cpmRval">123</span>
+            </div>
+            <div class="cpm-slider-row">
+              <label>G</label><input type="range" id="cpmG" min="0" max="255" value="165"><span id="cpmGval">165</span>
+            </div>
+            <div class="cpm-slider-row">
+              <label>B</label><input type="range" id="cpmB" min="0" max="255" value="196"><span id="cpmBval">196</span>
+            </div>
+          </div>
+          <div class="cpm-mode" id="mode-hsl">
+            <div class="cpm-slider-row">
+              <label>H</label><input type="range" id="cpmH" min="0" max="360" value="207"><span id="cpmHval">207</span>
+            </div>
+            <div class="cpm-slider-row">
+              <label>S</label><input type="range" id="cpmS" min="0" max="100" value="39"><span id="cpmSval">39</span>
+            </div>
+            <div class="cpm-slider-row">
+              <label>L</label><input type="range" id="cpmL" min="0" max="100" value="63"><span id="cpmLval">63</span>
+            </div>
+          </div>
+          <div class="cpm-mode" id="mode-hex">
+            <div class="cpm-hex-row">
+              <input type="text" id="cpmHexInput" class="hex-input" value="#7BA5C4" maxlength="7">
+            </div>
+          </div>
+          <div class="cpm-mode" id="mode-cmyk">
+            <div class="cpm-slider-row">
+              <label>C</label><input type="range" id="cpmC" min="0" max="100" value="37"><span id="cpmCval">37</span>
+            </div>
+            <div class="cpm-slider-row">
+              <label>M</label><input type="range" id="cpmM" min="0" max="100" value="16"><span id="cpmMval">16</span>
+            </div>
+            <div class="cpm-slider-row">
+              <label>Y</label><input type="range" id="cpmY" min="0" max="100" value="0"><span id="cpmYval">0</span>
+            </div>
+            <div class="cpm-slider-row">
+              <label>K</label><input type="range" id="cpmK" min="0" max="100" value="23"><span id="cpmKval">23</span>
+            </div>
+          </div>
+        </div>
+        <div class="cpm-confirm-row">
+          <button class="btn-primary" id="colorPickerConfirm">confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="utils.js"></script>
+  <script src="colorPicker.js"></script>
+  <script src="library.js"></script>
+  <script src="settings.js"></script>
+  <script src="modals.js"></script>
+  <script src="createCard.js"></script>
+  <script src="createImage.js"></script>
+  <script src="paletteExport.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
